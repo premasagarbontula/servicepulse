@@ -35,14 +35,14 @@ npm start         # Run the production build
 
 The original JSON is included unchanged in `data/service-usage.json`. The API applies pure cleaning functions before returning records. The source contains 241 records; 239 are accepted across eight services.
 
-| Issue | Handling |
-|---|---|
-| Duplicate payments-api record on Oct 12 | Keep one identical normalized record per date/service/region. |
+| Issue                                     | Handling                                                                                                                                                                                       |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Duplicate payments-api record on Oct 12   | Keep one identical normalized record per date/service/region.                                                                                                                                  |
 | Conflicting Payments-API record on Oct 19 | Normalize case and whitespace, keep the uniquely canonical payments-api record, exclude the conflicting variant. Its measurements resemble web-gateway, but we cannot verify that attribution. |
-| Missing web-gateway on Oct 19 | Leave missing; do not impute or treat as zero. Surface service-day coverage. |
-| Two null p95 values | Keep valid requests, errors and spend; exclude missing latency when computing median daily p95. |
-| Negative search cost on Oct 9 | Treat cost as unknown; keep valid traffic and latency. Recorded spend is therefore incomplete, not a confirmed billing total. |
-| Invalid dates/counts, if encountered | Reject impossible dates, negative/noninteger counts, counts where errors exceed requests, and missing service or region. |
+| Missing web-gateway on Oct 19             | Leave missing; do not impute or treat as zero. Surface service-day coverage.                                                                                                                   |
+| Two null p95 values                       | Keep valid requests, errors and spend; exclude missing latency when computing median daily p95.                                                                                                |
+| Negative search cost on Oct 9             | Treat cost as unknown; keep valid traffic and latency. Recorded spend is therefore incomplete, not a confirmed billing total.                                                                  |
+| Invalid dates/counts, if encountered      | Reject impossible dates, negative/noninteger counts, counts where errors exceed requests, and missing service or region.                                                                       |
 
 Median daily p95 is the median of available reported daily p95 values (equally weighted by row), not an aggregate request-level percentile. Missing denominators produce no rate, not 0%. No corrections are guessed.
 
@@ -51,6 +51,7 @@ Median daily p95 is the median of available reported daily p95 values (equally w
 `GET /api/usage` returns cleaned rows, source-wide quality counters, available services, and the dataset date bounds.
 
 Query parameters are optional:
+
 - `service`: exact normalized service name
 - `from`, `to`: inclusive YYYY-MM-DD endpoints within the dataset
 - `search`: case-insensitive service or region substring
